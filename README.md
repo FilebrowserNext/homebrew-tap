@@ -30,6 +30,10 @@ brew install filebrowsernext/tap/filebrowser
 
 *(If prompted by Homebrew, run `brew trust filebrowsernext/tap` to authorize the tap).*
 
+## First Login
+
+There is no default password. On first start the server generates a random password for the `admin` account and prints it once in its output (look for `initialized with randomly generated password`). Keep it, then change it in the settings.
+
 ## Starting the Server
 
 ```bash

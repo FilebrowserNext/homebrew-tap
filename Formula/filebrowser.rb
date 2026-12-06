@@ -28,6 +28,14 @@ class Filebrowser < Formula
     bin.install "filebrowser"
   end
 
+  def caveats
+    <<~EOS
+      On first start, File Browser Next generates a random password for the
+      "admin" account and prints it once in its output. Keep it, then change
+      it in the settings.
+    EOS
+  end
+
   test do
     system bin/"filebrowser", "version"
   end
