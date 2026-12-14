@@ -1,26 +1,26 @@
 class Filebrowser < Formula
   desc "Modern, secure, and self-hosted web-based file manager"
   homepage "https://github.com/FilebrowserNext/filebrowserNEXT"
-  version "3.0.5-next"
+  version "3.0.6-next"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
       url "https://github.com/FilebrowserNext/filebrowserNEXT/releases/download/v#{version}/filebrowser-darwin-amd64.tar.gz"
-      sha256 "da9398b9dfa560aae5a3b3b6a2b8b7c18af247809f5689a50806dbca9771c672"
+      sha256 "555e10dba63bce434fc77d85e36effcfc47ef5f8e53f3d307d38de59b70fd721"
     else
       url "https://github.com/FilebrowserNext/filebrowserNEXT/releases/download/v#{version}/filebrowser-darwin-arm64.tar.gz"
-      sha256 "7390c0bec069cd27f81993d01228c1cb8bc02b260c42362c3f3311fd59ba6ef4"
+      sha256 "dd1256a4cfb9c8543ee6165a2466e20b24f47fc88c03b53f92a513d6dc4593c7"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/FilebrowserNext/filebrowserNEXT/releases/download/v#{version}/filebrowser-linux-amd64.tar.gz"
-      sha256 "341628b0dde75301e6720c63d1d84dfab81bc6ffcb066983962481494d9e65b3"
+      sha256 "1ff743f72e865e4adede674b6898b1c754422c9b6bc341e21be4a26682b8567b"
     else
       url "https://github.com/FilebrowserNext/filebrowserNEXT/releases/download/v#{version}/filebrowser-linux-arm64.tar.gz"
-      sha256 "5c1555abcb64d2596482b5f2cfeaa4eedbce9dcf9aa78a21d4158661a470db6b"
+      sha256 "48de09acce8c2e77d098ef57df92ba0996e76de44f0c1f21a0284746b427d7af"
     end
   end
 
