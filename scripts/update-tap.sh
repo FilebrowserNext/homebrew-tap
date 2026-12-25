@@ -1,13 +1,38 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 REPO="FilebrowserNext/filebrowserNEXT"
 echo "Checking latest release of ${REPO}..."
 
-LATEST_TAG=$(curl -sL "https://api.github.com/repos/${REPO}/releases/latest" | python3 -c "import sys, json; print(json.load(sys.stdin).get('tag_name', ''))")
+TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+CURL_HEADERS=(
+  -H "Accept: application/vnd.github+json"
+  -H "X-GitHub-Api-Version: 2022-11-28"
+  -H "User-Agent: FilebrowserNext-homebrew-tap"
+)
+if [[ -n "${TOKEN}" ]]; then
+  CURL_HEADERS+=(-H "Authorization: Bearer ${TOKEN}")
+fi
+
+API_URL="https://api.github.com/repos/${REPO}/releases/latest"
+RESPONSE=$(curl -sSL --retry 3 --retry-delay 2 -w $'\n%{http_code}' "${CURL_HEADERS[@]}" "${API_URL}")
+HTTP_CODE="${RESPONSE##*$'\n'}"
+BODY="${RESPONSE%$'\n'*}"
+
+if [[ "${HTTP_CODE}" != "200" ]]; then
+  API_MSG=$(printf '%s' "${BODY}" | python3 -c "import sys, json
+try:
+    print(json.load(sys.stdin).get('message', ''))
+except Exception:
+    pass")
+  echo "Error: GitHub API returned HTTP ${HTTP_CODE}${API_MSG:+ (${API_MSG})}." >&2
+  exit 1
+fi
+
+LATEST_TAG=$(printf '%s' "${BODY}" | python3 -c "import sys, json; print(json.load(sys.stdin).get('tag_name', ''))")
 
 if [[ -z "${LATEST_TAG}" ]]; then
-  echo "Error: unable to determine latest release tag."
+  echo "Error: unable to determine latest release tag." >&2
   exit 1
 fi
 
@@ -24,7 +49,7 @@ fi
 
 echo "Fetching checksums.txt from release ${LATEST_TAG}..."
 CHECKSUMS_URL="https://github.com/${REPO}/releases/download/${LATEST_TAG}/checksums.txt"
-CHECKSUMS=$(curl -fsSL "${CHECKSUMS_URL}")
+CHECKSUMS=$(curl -fsSL --retry 3 --retry-delay 2 "${CHECKSUMS_URL}")
 
 DARWIN_AMD64_SHA=$(echo "${CHECKSUMS}" | grep "filebrowser-darwin-amd64.tar.gz" | awk '{print $1}')
 DARWIN_ARM64_SHA=$(echo "${CHECKSUMS}" | grep "filebrowser-darwin-arm64.tar.gz" | awk '{print $1}')

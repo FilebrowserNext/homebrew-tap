@@ -19,6 +19,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run update script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chmod +x scripts/update-tap.sh
           ./scripts/update-tap.sh
