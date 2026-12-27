@@ -69,7 +69,7 @@ class Filebrowser < Formula
   desc "Modern, secure, and self-hosted web-based file manager"
   homepage "https://github.com/FilebrowserNext/filebrowserNEXT"
   version "${VERSION}"
-  license "Apache-2.0"
+  license "PolyForm-Noncommercial-1.0.0"
 
   on_macos do
     if Hardware::CPU.intel?
