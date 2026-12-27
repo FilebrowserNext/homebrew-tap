@@ -2,6 +2,7 @@ class Filebrowser < Formula
   desc "Modern, secure, and self-hosted web-based file manager"
   homepage "https://github.com/FilebrowserNext/filebrowserNEXT"
   version "3.0.9-next"
+  revision 1
   license "PolyForm-Noncommercial-1.0.0"
 
   on_macos do
